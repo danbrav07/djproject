@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 15% 8%;
+    --foreground: 210 20% 92%;
+
+    --card: 225 14% 11%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 225 14% 11%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 225 15% 8%;
+
+    --secondary: 225 12% 16%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 225 12% 14%;
+    --muted-foreground: 215 12% 50%;
+
+    --accent: 225 12% 18%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 225 12% 18%;
+    --input: 225 12% 18%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 225 14% 9%;
+    --sidebar-foreground: 215 12% 65%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 225 15% 8%;
+    --sidebar-accent: 225 12% 14%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 225 12% 15%;
+    --sidebar-ring: 160 84% 39%;
+
+    --surface-hover: 225 12% 14%;
+    --glow: 160 84% 39%;
+
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow) / 0.15), 0 0 60px hsl(var(--glow) / 0.05);
+  }
+  .glow-primary-sm {
+    box-shadow: 0 0 10px hsl(var(--glow) / 0.1);
+  }
+  .gradient-border {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    background-image: linear-gradient(hsl(var(--card)), hsl(var(--card))),
+                      linear-gradient(135deg, hsl(var(--primary) / 0.3), transparent 60%);
+    background-origin: border-box;
+  }
+}
